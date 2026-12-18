@@ -10,19 +10,19 @@ short_description: "مجسمه‌های گچی برای رنگ‌آمیزی؛ ت
 
 # لوگو: فایل لوگوی خودتان را در assets/images کپی کنید (مثلاً logo.png) و مسیر را اینجا بنویسید.
 # (فعلاً لوگوی نمونه است)
-logo: "/assets/images/logo.svg"
-favicon: "/assets/images/logo.svg"
+logo: "/assets/images/logo.png"
+favicon: "/assets/images/logo.png"
 # تصویر پیش‌فرض هنگام اشتراک‌گذاری لینک (Open Graph)
-og_image: "/assets/images/og-default.svg"
+og_image: "/assets/images/logo.png"
 
 # ---------- اطلاعات تماس (اطلاعات واقعی را جایگزین کنید) ----------
-phone: ""            # مثال: "۰۹۱۲۰۰۰۰۰۰۰"
-phone_link: ""       # مثال: "+989120000000"  (برای تماس مستقیم)
-whatsapp: ""         # لینک کامل واتس‌اپ، مثال: "https://wa.me/989120000000"
+phone: "09904466939"            # مثال: "۰۹۱۲۰۰۰۰۰۰۰"
+phone_link: "+989904466939"       # مثال: "+989120000000"  (برای تماس مستقیم)
+whatsapp: "https://wa.me/989904466939"         # لینک کامل واتس‌اپ، مثال: "https://wa.me/989120000000"
 email: ""
-address: ""
+address: "شیراز، ایران"
 # لینک صفحه‌ی تماس/سفارش خارجی (برای دکمه‌ی «تماس با ما»). خالی = صفحه‌ی داخلی /contact/
-contact_url: ""
+contact_url: "instagram.com/gachrang"  # مثال: "https://t.me/username" یا "/contact/"
 
 # ---------- سایر ----------
 # لینک صفحه‌ی خرید پکیج‌ها در پلتفرم دیگر (اختیاری، در فوتر/تماس نمایش داده می‌شود)
