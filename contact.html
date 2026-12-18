@@ -1,0 +1,58 @@
+---
+layout: default
+title: "تماس با ما"
+description: "برای سفارش و اطلاعات بیشتر درباره‌ی محصولات گچرنگ با ما در تماس باشید."
+permalink: /contact/
+---
+{%- assign sd = site.data.site -%}
+{%- assign phone = sd.phone | append: "" | strip -%}
+{%- assign phone_link = sd.phone_link | append: "" | strip -%}
+{%- assign wa = sd.whatsapp | append: "" | strip -%}
+{%- assign email = sd.email | append: "" | strip -%}
+{%- assign address = sd.address | append: "" | strip -%}
+{%- assign shop = sd.shop_url | append: "" | strip -%}
+<section class="section page-head">
+  <div class="container container--narrow">
+    <h1 class="page-title">تماس با ما</h1>
+
+    {%- if phone != "" or wa != "" or email != "" or address != "" or shop != "" %}
+    <ul class="contact-list">
+      {%- if phone != "" %}
+      <li><span class="contact-list__label">تلفن</span>
+        {%- if phone_link != "" %}<a href="tel:{{ phone_link }}" dir="ltr">{{ phone }}</a>{% else %}<span dir="ltr">{{ phone }}</span>{% endif -%}
+      </li>
+      {%- endif %}
+      {%- if wa != "" %}
+      <li><span class="contact-list__label">واتس‌اپ</span><a href="{{ wa }}" target="_blank" rel="noopener">ارسال پیام در واتس‌اپ</a></li>
+      {%- endif %}
+      {%- if email != "" %}
+      <li><span class="contact-list__label">ایمیل</span><a href="mailto:{{ email }}" dir="ltr">{{ email }}</a></li>
+      {%- endif %}
+      {%- if address != "" %}
+      <li><span class="contact-list__label">آدرس</span><span>{{ address }}</span></li>
+      {%- endif %}
+      {%- if shop != "" %}
+      <li><span class="contact-list__label">خرید</span><a href="{{ shop }}" target="_blank" rel="noopener">{{ sd.shop_label | default: "خرید پکیج" }}</a></li>
+      {%- endif %}
+    </ul>
+    {%- else %}
+    <p class="empty">اطلاعات تماس به‌زودی اضافه می‌شود.</p>
+    {%- endif %}
+
+    {%- for s in site.data.social -%}
+      {%- assign su = s.url | append: "" | strip -%}
+      {%- if su != "" -%}{%- assign show_social = true -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if show_social %}
+    <h2 class="section__title section__title--sub">ما را دنبال کنید</h2>
+    <ul class="chips">
+      {%- for s in site.data.social -%}
+        {%- assign su = s.url | append: "" | strip -%}
+        {%- if su != "" %}
+      <li><a class="chip" href="{{ su }}" target="_blank" rel="noopener">{{ s.title }}</a></li>
+        {%- endif -%}
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</section>

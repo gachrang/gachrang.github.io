@@ -1,0 +1,41 @@
+---
+layout: default
+title: "محصولات"
+description: "همه‌ی مجسمه‌های گچی گچرنگ برای رنگ‌آمیزی را ببینید."
+permalink: /products/
+---
+{%- assign all_products = site.products | sort: "order", "last" -%}
+<section class="section page-head">
+  <div class="container">
+    <h1 class="page-title">محصولات</h1>
+
+    {%- comment -%} فیلتر دسته‌بندی: خودکار از فیلد category محصولات ساخته می‌شود {%- endcomment -%}
+    {%- assign cats = all_products | map: "category" | uniq | sort -%}
+    {%- assign has_cats = false -%}
+    {%- for c in cats -%}{%- assign cs = c | append: "" | strip -%}{%- if cs != "" -%}{%- assign has_cats = true -%}{%- endif -%}{%- endfor -%}
+    {%- if has_cats %}
+    <div class="filters" role="group" aria-label="دسته‌بندی محصولات" data-filters>
+      <button type="button" class="chip is-active" data-filter="*">همه</button>
+      {%- for c in cats -%}
+        {%- assign cs = c | append: "" | strip -%}
+        {%- if cs != "" %}
+      <button type="button" class="chip" data-filter="{{ cs | escape }}">{{ cs }}</button>
+        {%- endif -%}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+
+    {%- if all_products.size > 0 %}
+    <div class="grid grid--products" data-filter-grid>
+      {%- for p in all_products %}
+      <div class="grid__item" data-category="{{ p.category | escape }}">
+        {% include product-card.html product=p %}
+      </div>
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <p class="empty">هنوز محصولی منتشر نشده است.</p>
+    {%- endif %}
+  </div>
+</section>
+{% include contact-cta.html %}

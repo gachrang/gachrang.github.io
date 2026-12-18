@@ -1,0 +1,27 @@
+# منوی اصلی (هدر) – ترتیب نمایش همین ترتیب است
+main:
+  - title: "خانه"
+    url: "/"
+  - title: "محصولات"
+    url: "/products/"
+  - title: "ایده‌ها"
+    url: "/ideas/"
+  - title: "ویدئوها"
+    url: "/videos/"
+  - title: "درباره ما"
+    url: "/about/"
+  - title: "تماس با ما"
+    url: "/contact/"
+
+# لینک‌های فوتر
+footer:
+  - title: "محصولات"
+    url: "/products/"
+  - title: "ایده‌ها"
+    url: "/ideas/"
+  - title: "ویدئوها"
+    url: "/videos/"
+  - title: "درباره ما"
+    url: "/about/"
+  - title: "تماس با ما"
+    url: "/contact/"

@@ -1,0 +1,73 @@
+# ============================================================
+#  محتوای صفحه‌ی اصلی – _data/homepage.yml
+#  هر بخش با enabled: false غیرفعال می‌شود.
+#  رنگ‌های مجاز accent: green, yellow, red, purple, orange, blue, pink
+# ============================================================
+
+hero:
+  enabled: true
+  title: "هر مجسمه، یک دنیای تازه برای رنگ‌آمیزی"
+  text: "مجسمه را انتخاب کن، رنگ بزن و اثر خودت را بساز."
+  image: "/assets/images/hero.svg"     # تصویر نمونه؛ تصویر مربعی (۱:۱) جایگزین کنید
+  image_alt: "مجسمه‌های گچی گچرنگ"
+  button_text: "دیدن محصولات"
+  button_url: "/products/"
+
+products:
+  enabled: true
+  title: "با گچرنگ چی می‌سازیم؟"
+  limit: 6                 # حداکثر تعداد محصول در صفحه‌ی اصلی
+  featured_only: false     # true = فقط محصولات featured: true
+  button_text: "همه‌ی محصولات"
+
+steps:
+  enabled: true
+  title: "ساختن با گچرنگ، ساده است"
+  items:
+    - title: "انتخاب مجسمه"
+      text: "مجسمه‌ی مورد علاقه‌ات را بردار."
+      accent: "yellow"
+    - title: "رنگ‌آمیزی"
+      text: "هر رنگی که دوست داری بزن."
+      accent: "pink"
+    - title: "ساخت یک اثر منحصربه‌فرد"
+      text: "اثری که فقط مال خودته."
+      accent: "blue"
+
+inspiration:
+  enabled: true
+  title: "امروز چی رنگ کنیم؟"
+  limit: 3                 # تعداد کارت در صفحه‌ی اصلی (همه‌ی کارت‌ها در /ideas/)
+  button_text: "ایده‌های بیشتر"
+  # کارت‌ها در _data/ideas.yml هستند.
+
+gallery:
+  enabled: true
+  title: "اثرهای ساخته‌شده با گچرنگ"
+  limit: 6
+  # تصاویر در _data/gallery.yml هستند.
+
+media:
+  enabled: true
+  title: "ببین، یاد بگیر، رنگ کن"
+  video_limit: 2
+  post_limit: 2
+  button_text: "ویدئوها و مطالب بیشتر"
+  # ویدئوها در _data/videos.yml و مطالب در پوشه‌ی _posts هستند.
+
+benefits:
+  enabled: true
+  items:
+    - title: "خلاقیت"
+      accent: "purple"
+    - title: "سرگرمی"
+      accent: "orange"
+    - title: "تجربه ساختن با دست‌های کوچک"
+      accent: "green"
+
+contact_cta:
+  enabled: true
+  title: "وقتشه اولین اثر خودت رو بسازی!"
+  text: "برای سفارش و اطلاعات بیشتر با ما در تماس باش."
+  button_text: "تماس با ما"
+  whatsapp_text: "واتس‌اپ"

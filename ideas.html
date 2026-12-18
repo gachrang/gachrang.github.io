@@ -1,0 +1,30 @@
+---
+layout: default
+title: "ایده‌ها"
+description: "ایده‌های خلاقانه برای رنگ‌آمیزی مجسمه‌های گچی."
+permalink: /ideas/
+---
+<section class="section page-head">
+  <div class="container">
+    <h1 class="page-title">{{ site.data.homepage.inspiration.title | default: "امروز چی رنگ کنیم؟" }}</h1>
+    {%- if site.data.ideas.size > 0 %}
+    <div class="grid grid--cards">
+      {%- for it in site.data.ideas %}
+        {% include idea-card.html idea=it %}
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <p class="empty">به‌زودی ایده‌های تازه اضافه می‌شود.</p>
+    {%- endif %}
+
+    {%- if site.data.gallery.size > 0 %}
+    <h2 class="section__title section__title--sub">اثرهای ساخته‌شده با گچرنگ</h2>
+    <ul class="mosaic">
+      {%- for g in site.data.gallery %}
+      <li><img src="{% include url.html v=g.src %}" alt="{{ g.alt | escape }}" width="800" height="800" loading="lazy" decoding="async"></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</section>
+{% include contact-cta.html %}

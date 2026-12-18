@@ -1,0 +1,65 @@
+{%- comment -%}
+  گالری ترکیبی عکس/ویدئو. آیتم‌ها از فیلد gallery و تصویر cover_image محصول می‌آیند.
+  type: image | video (mp4) | youtube
+  رفتار کلیک‌ها، لایت‌باکس و سوایپ در assets/js/gallery.js است.
+{%- endcomment -%}
+{%- assign cover = page.cover_image | append: "" | strip -%}
+<div class="gallery" data-gallery>
+  <div class="gallery__stage">
+    <div class="gallery__view" data-view>
+      {%- if cover != "" %}
+      <img src="{% include url.html v=cover %}" alt="{{ page.title | escape }}" width="800" height="800" decoding="async">
+      {%- endif %}
+    </div>
+    <button class="gallery__nav gallery__nav--prev" type="button" data-prev aria-label="مورد قبلی">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="gallery__nav gallery__nav--next" type="button" data-next aria-label="مورد بعدی">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <ul class="gallery__thumbs" aria-label="تصاویر و ویدئوهای محصول">
+    {%- if cover != "" %}
+    <li>
+      <button class="thumb" type="button" data-item data-type="image" data-src="{% include url.html v=cover %}" data-alt="{{ page.title | escape }}" aria-label="{{ page.title | escape }}">
+        <img src="{% include url.html v=cover %}" alt="" width="160" height="160" loading="lazy" decoding="async">
+      </button>
+    </li>
+    {%- endif %}
+
+    {%- for item in page.gallery %}
+      {%- assign itype = item.type | default: "image" -%}
+      {%- assign isrc = item.src | append: "" | strip -%}
+      {%- assign iid = item.id | append: "" | strip -%}
+      {%- assign iposter = item.poster | append: "" | strip -%}
+      {%- assign ialt = item.alt | default: page.title -%}
+      {%- if itype == "image" and isrc != "" %}
+    <li>
+      <button class="thumb" type="button" data-item data-type="image" data-src="{% include url.html v=isrc %}" data-alt="{{ ialt | escape }}" aria-label="{{ ialt | escape }}">
+        <img src="{% include url.html v=isrc %}" alt="" width="160" height="160" loading="lazy" decoding="async">
+      </button>
+    </li>
+      {%- elsif itype == "video" and isrc != "" %}
+    <li>
+      <button class="thumb thumb--video" type="button" data-item data-type="video" data-src="{% include url.html v=isrc %}"{% if iposter != "" %} data-poster="{% include url.html v=iposter %}"{% endif %} data-alt="{{ ialt | escape }}" aria-label="ویدئو: {{ ialt | escape }}">
+        {%- if iposter != "" %}<img src="{% include url.html v=iposter %}" alt="" width="160" height="160" loading="lazy" decoding="async">{% endif %}
+        <span class="play-badge" aria-hidden="true"></span>
+      </button>
+    </li>
+      {%- elsif itype == "youtube" and iid != "" %}
+        {%- if iposter != "" -%}
+          {%- capture ythumb %}{% include url.html v=iposter %}{% endcapture -%}
+        {%- else -%}
+          {%- capture ythumb %}https://i.ytimg.com/vi/{{ iid }}/hqdefault.jpg{% endcapture -%}
+        {%- endif %}
+    <li>
+      <button class="thumb thumb--video" type="button" data-item data-type="youtube" data-id="{{ iid }}" data-poster="{{ ythumb }}" data-alt="{{ ialt | escape }}" aria-label="ویدئو: {{ ialt | escape }}">
+        <img src="{{ ythumb }}" alt="" width="160" height="160" loading="lazy" decoding="async">
+        <span class="play-badge" aria-hidden="true"></span>
+      </button>
+    </li>
+      {%- endif %}
+    {%- endfor %}
+  </ul>
+</div>

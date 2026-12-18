@@ -1,0 +1,24 @@
+{%- comment -%}
+  محصولات مرتبط؛ از فیلد related_products در فایل محصول (نام فایل بدون .md).
+  موارد ناموجود یا منتشرنشده نادیده گرفته می‌شوند.
+{%- endcomment -%}
+{%- assign related = "" | split: "" -%}
+{%- for rslug in page.related_products -%}
+  {%- assign want = "/products/" | append: rslug | append: "/" -%}
+  {%- assign rp = site.products | where: "url", want | first -%}
+  {%- if rp and rp.url != page.url -%}
+    {%- assign related = related | push: rp -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if related.size > 0 %}
+<section class="section section--tight related" aria-labelledby="related-title">
+  <div class="container">
+    <h2 id="related-title" class="section__title">محصولات مرتبط</h2>
+    <div class="grid grid--products">
+      {%- for rp in related %}
+        {% include product-card.html product=rp %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif -%}

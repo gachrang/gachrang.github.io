@@ -1,0 +1,25 @@
+{%- comment -%}
+  کارت محصول. استفاده: {% include product-card.html product=p %}
+{%- endcomment -%}
+{%- assign p = include.product -%}
+{%- assign cover = p.cover_image | append: "" | strip -%}
+{%- assign cat = p.category | append: "" | strip -%}
+{%- assign accent = p.accent | default: "green" -%}
+<article class="card product-card">
+  <a class="card__media" href="{{ p.url | relative_url }}" aria-label="{{ p.title | escape }}" tabindex="-1">
+    {%- if cover != "" %}
+    <img src="{% include url.html v=cover %}" alt="{{ p.title | escape }}" width="800" height="800" loading="lazy" decoding="async">
+    {%- else %}
+    <span class="card__placeholder">بدون تصویر</span>
+    {%- endif %}
+  </a>
+  <div class="card__body">
+    {%- if cat != "" %}
+    <span class="tag acc-{{ accent }}">{{ cat }}</span>
+    {%- endif %}
+    <h3 class="card__title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    {%- if p.description %}
+    <p class="card__text">{{ p.description }}</p>
+    {%- endif %}
+  </div>
+</article>

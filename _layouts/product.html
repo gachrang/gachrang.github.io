@@ -1,0 +1,81 @@
+---
+layout: default
+---
+{%- comment -%}
+  قالب صفحه‌ی محصول. همه‌ی اطلاعات از front matter فایل _products/*.md خوانده می‌شود.
+  این فایل را برای افزودن/ویرایش محصول لازم نیست تغییر دهید.
+{%- endcomment -%}
+{%- assign sd = site.data.site -%}
+{%- assign price = page.price | append: "" | strip -%}
+{%- assign purchase_url = page.purchase_url | append: "" | strip -%}
+{%- assign contact_url = page.contact_url | append: "" | strip -%}
+{%- if contact_url == "" -%}{%- assign contact_url = sd.contact_url | append: "" | strip -%}{%- endif -%}
+{%- if contact_url == "" -%}{%- assign contact_url = "/contact/" -%}{%- endif -%}
+{%- assign cat = page.category | append: "" | strip -%}
+{%- assign accent = page.accent | default: "green" -%}
+{%- assign has_actions = false -%}
+{%- if price != "" or purchase_url != "" or page.contact_enabled -%}{%- assign has_actions = true -%}{%- endif -%}
+
+<article class="product container" itemscope itemtype="https://schema.org/Product">
+  <nav class="breadcrumb" aria-label="مسیر صفحه">
+    <a href="{{ '/' | relative_url }}">خانه</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ '/products/' | relative_url }}">محصولات</a>
+  </nav>
+
+  <div class="product__grid">
+    <div class="product__media">
+      {% include product-gallery.html %}
+    </div>
+
+    <div class="product__info">
+      {%- if cat != "" %}<span class="tag acc-{{ accent }}">{{ cat }}</span>{% endif %}
+      <h1 class="product__title" itemprop="name">{{ page.title }}</h1>
+      {%- if page.description %}<p class="product__lead" itemprop="description">{{ page.description }}</p>{% endif %}
+
+      {%- if has_actions %}
+      <div class="product__actions">
+        {%- if price != "" %}
+        <p class="price"><span class="price__value">{{ price }}</span> <span class="price__currency">{{ page.currency | default: "تومان" }}</span></p>
+        {%- endif %}
+        <div class="product__buttons">
+          {%- if purchase_url != "" %}
+          <a class="btn btn--primary" href="{{ purchase_url }}" target="_blank" rel="noopener">{{ page.purchase_label | default: "خرید پکیج" }}</a>
+          {%- endif %}
+          {%- if page.contact_enabled %}
+          <a class="btn btn--ghost" href="{% include url.html v=contact_url %}"{% if contact_url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ page.contact_label | default: "تماس با ما" }}</a>
+          {%- endif %}
+        </div>
+      </div>
+      {%- endif %}
+
+      {%- if page.specifications and page.specifications.size > 0 %}
+      <h2 class="product__subtitle">مشخصات</h2>
+      <table class="spec-table">
+        <thead>
+          <tr><th scope="col">مشخصات</th><th scope="col">توضیحات</th></tr>
+        </thead>
+        <tbody>
+          {%- for row in page.specifications %}
+            {%- assign rl = row.label | append: "" | strip -%}
+            {%- assign rv = row.value | append: "" | strip -%}
+            {%- if rl != "" and rv != "" %}
+          <tr><th scope="row">{{ rl }}</th><td>{{ rv }}</td></tr>
+            {%- endif %}
+          {%- endfor %}
+        </tbody>
+      </table>
+      {%- endif %}
+    </div>
+  </div>
+
+  {%- assign body = content | strip -%}
+  {%- if body != "" %}
+  <div class="prose product__body">
+    {{ content }}
+  </div>
+  {%- endif %}
+</article>
+
+{% include related-products.html %}
+{% include contact-cta.html %}

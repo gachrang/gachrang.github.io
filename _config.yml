@@ -1,0 +1,46 @@
+# ============================================================
+#  تنظیمات اصلی Jekyll – گچرنگ
+#  (پس از تغییر این فایل، سرور محلی را یک‌بار ببندید و دوباره اجرا کنید)
+# ============================================================
+
+title: "گچرنگ"
+description: "گچرنگ؛ مجسمه‌های گچی برای رنگ‌آمیزی و ساختن اثر هنری با دست‌های کوچک"
+lang: fa
+
+# آدرس نهایی سایت (بدون اسلش آخر)
+#   سایت کاربری/سازمانی (gachrang.github.io): url را همین بگذارید و baseurl خالی بماند.
+#   سایت پروژه‌ای (github.io/نام-مخزن): baseurl را "/نام-مخزن" بگذارید.
+url: "https://gachrang.github.io"
+baseurl: ""
+
+# ---------- پلاگین‌ها (سازگار با GitHub Pages / Actions) ----------
+plugins:
+  - jekyll-sitemap
+
+# ---------- ساختار آدرس‌ها ----------
+permalink: pretty
+
+# ---------- مجموعه محصولات ----------
+# هر فایل داخل پوشه‌ی _products یک محصول است و آدرس /products/نام-فایل/ می‌گیرد.
+collections:
+  products:
+    output: true
+    permalink: /products/:name/
+
+defaults:
+  - scope: { path: "", type: "products" }
+    values: { layout: "product" }
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post", permalink: "/blog/:slug/" }
+
+# فایل‌هایی که نباید در سایت منتشر شوند
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - .github
+  - image
+include:
+  - .nojekyll

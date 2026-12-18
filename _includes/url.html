@@ -1,0 +1,7 @@
+{%- comment -%}
+  تبدیل مسیر به آدرس درست (با baseurl).
+  - مسیر داخلی (/assets/...) → با baseurl ترکیب می‌شود.
+  - لینک کامل یا tel: / mailto: / https:// → همان‌طور که هست.
+  استفاده: {% include url.html v=item.src %}
+{%- endcomment -%}
+{%- if include.v contains ':' -%}{{ include.v }}{%- else -%}{{ include.v | relative_url }}{%- endif -%}

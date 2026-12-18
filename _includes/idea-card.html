@@ -1,0 +1,17 @@
+{%- comment -%} کارت ایده. استفاده: {% include idea-card.html idea=it %} {%- endcomment -%}
+{%- assign it = include.idea -%}
+{%- assign link = it.url | append: "" | strip -%}
+<article class="card idea-card">
+  <div class="card__media">
+    {%- if link != "" %}<a href="{% include url.html v=link %}" tabindex="-1" aria-hidden="true">{% endif %}
+    <img src="{% include url.html v=it.image %}" alt="{{ it.alt | default: it.title | escape }}" width="800" height="800" loading="lazy" decoding="async">
+    {%- if link != "" %}</a>{% endif %}
+  </div>
+  <div class="card__body">
+    <span class="dot acc-{{ it.accent | default: 'yellow' }}" aria-hidden="true"></span>
+    <h3 class="card__title">
+      {%- if link != "" %}<a href="{% include url.html v=link %}">{{ it.title }}</a>{% else %}{{ it.title }}{% endif -%}
+    </h3>
+    {%- if it.text %}<p class="card__text">{{ it.text }}</p>{% endif %}
+  </div>
+</article>

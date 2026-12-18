@@ -1,0 +1,22 @@
+# ============================================================
+#  ویدئوها – _data/videos.yml
+#  type یکی از این‌هاست:
+#    youtube  → فقط id ویدئو (بخش بعد از v= در لینک یوتیوب) – ویدئو داخل سایت پخش می‌شود
+#    mp4      → src فایل داخل assets/videos/ (مربعی ۱:۱) + poster اختیاری
+#    external → url لینک خارجی (آپارات، اینستاگرام و ...) + thumbnail
+#  فیلدهای مشترک: title, thumbnail (تصویر مربعی؛ برای youtube اختیاری)
+#  (موارد زیر نمونه هستند؛ جایگزین کنید)
+#
+#  مثال youtube:
+#  - type: youtube
+#    id: "ABCDEFGHIJK"
+#    title: "آموزش رنگ‌آمیزی"
+# ============================================================
+- type: external
+  url: "https://www.aparat.com/"
+  title: "نمونه: آموزش رنگ‌آمیزی مجسمه (جایگزین شود)"
+  thumbnail: "/assets/images/blog/video1.svg"
+- type: external
+  url: "https://www.aparat.com/"
+  title: "نمونه: ترکیب رنگ‌ها (جایگزین شود)"
+  thumbnail: "/assets/images/blog/video2.svg"

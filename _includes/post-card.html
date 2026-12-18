@@ -1,0 +1,17 @@
+{%- comment -%} کارت مطلب وبلاگ. استفاده: {% include post-card.html post=post %} {%- endcomment -%}
+{%- assign po = include.post -%}
+{%- assign pimg = po.image | append: "" | strip -%}
+<article class="card post-card">
+  <a class="card__media" href="{{ po.url | relative_url }}" tabindex="-1" aria-label="{{ po.title | escape }}">
+    {%- if pimg != "" %}
+    <img src="{% include url.html v=pimg %}" alt="{{ po.title | escape }}" width="800" height="800" loading="lazy" decoding="async">
+    {%- else %}
+    <span class="card__placeholder">مطلب</span>
+    {%- endif %}
+  </a>
+  <div class="card__body">
+    <span class="tag acc-{{ po.accent | default: 'blue' }}">مطلب</span>
+    <h3 class="card__title"><a href="{{ po.url | relative_url }}">{{ po.title }}</a></h3>
+    {%- if po.description %}<p class="card__text">{{ po.description }}</p>{% endif %}
+  </div>
+</article>

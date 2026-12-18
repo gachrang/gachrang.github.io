@@ -1,0 +1,17 @@
+# ============================================================
+#  گالری آثار مشتریان – _data/gallery.yml
+#  تصاویر مربعی (۱:۱) بگذارید. تصاویر زیر نمونه هستند.
+#  فیلدها: src, alt
+# ============================================================
+- src: "/assets/images/gallery/1.svg"
+  alt: "اثر نمونه ۱"
+- src: "/assets/images/gallery/2.svg"
+  alt: "اثر نمونه ۲"
+- src: "/assets/images/gallery/3.svg"
+  alt: "اثر نمونه ۳"
+- src: "/assets/images/gallery/4.svg"
+  alt: "اثر نمونه ۴"
+- src: "/assets/images/gallery/5.svg"
+  alt: "اثر نمونه ۵"
+- src: "/assets/images/gallery/6.svg"
+  alt: "اثر نمونه ۶"

@@ -1,0 +1,135 @@
+---
+layout: default
+description: "گچرنگ؛ مجسمه‌های گچی برای رنگ‌آمیزی و ساختن اثر هنری با دست‌های کوچک"
+---
+{%- comment -%}
+  صفحه‌ی اصلی. محتوا از _data/homepage.yml، ideas.yml، gallery.yml، videos.yml و محصولات خوانده می‌شود.
+  برای غیرفعال‌کردن هر بخش، enabled: false را در homepage.yml بگذارید.
+{%- endcomment -%}
+{%- assign hp = site.data.homepage -%}
+
+{%- assign cfg = hp.hero -%}
+{%- if cfg.enabled != false %}
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <h1>{{ cfg.title }}</h1>
+      {%- if cfg.text %}<p>{{ cfg.text }}</p>{% endif %}
+      <a class="btn btn--primary btn--lg" href="{% include url.html v=cfg.button_url %}">{{ cfg.button_text }}</a>
+    </div>
+    <div class="hero__media">
+      <img src="{% include url.html v=cfg.image %}" alt="{{ cfg.image_alt | escape }}" width="800" height="800" fetchpriority="high" decoding="async">
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- assign cfg = hp.products -%}
+{%- if cfg.enabled != false -%}
+  {%- assign all_products = site.products | sort: "order", "last" -%}
+  {%- if cfg.featured_only -%}
+    {%- assign all_products = all_products | where: "featured", true -%}
+  {%- endif -%}
+  {%- assign lim = cfg.limit | default: 6 -%}
+  {%- if all_products.size > 0 %}
+<section class="section" id="products" aria-labelledby="products-title">
+  <div class="container">
+    <h2 id="products-title" class="section__title">{{ cfg.title }}</h2>
+    <div class="grid grid--products">
+      {%- for p in all_products limit: lim %}
+        {% include product-card.html product=p %}
+      {%- endfor %}
+    </div>
+    {%- if all_products.size > lim %}
+    <p class="section__more"><a class="btn btn--ghost" href="{{ '/products/' | relative_url }}">{{ cfg.button_text | default: "همه‌ی محصولات" }}</a></p>
+    {%- endif %}
+  </div>
+</section>
+  {%- endif -%}
+{%- endif %}
+
+{%- assign cfg = hp.steps -%}
+{%- if cfg.enabled != false and cfg.items.size > 0 %}
+<section class="section section--soft" aria-labelledby="steps-title">
+  <div class="container">
+    <h2 id="steps-title" class="section__title">{{ cfg.title }}</h2>
+    <ol class="steps">
+      {%- for s in cfg.items %}
+      <li class="step">
+        <span class="step__num acc-{{ s.accent | default: 'yellow' }}" aria-hidden="true">{{ forloop.index }}</span>
+        <h3>{{ s.title }}</h3>
+        {%- if s.text %}<p>{{ s.text }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+{%- endif %}
+
+{%- assign cfg = hp.inspiration -%}
+{%- if cfg.enabled != false and site.data.ideas.size > 0 %}
+<section class="section" id="ideas" aria-labelledby="ideas-title">
+  <div class="container">
+    <h2 id="ideas-title" class="section__title">{{ cfg.title }}</h2>
+    <div class="grid grid--cards">
+      {%- for it in site.data.ideas limit: cfg.limit %}
+        {% include idea-card.html idea=it %}
+      {%- endfor %}
+    </div>
+    {%- if site.data.ideas.size > cfg.limit %}
+    <p class="section__more"><a class="btn btn--ghost" href="{{ '/ideas/' | relative_url }}">{{ cfg.button_text | default: "ایده‌های بیشتر" }}</a></p>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+
+{%- assign cfg = hp.gallery -%}
+{%- if cfg.enabled != false and site.data.gallery.size > 0 %}
+<section class="section section--soft" id="gallery" aria-labelledby="gallery-title">
+  <div class="container">
+    <h2 id="gallery-title" class="section__title">{{ cfg.title }}</h2>
+    <ul class="mosaic">
+      {%- for g in site.data.gallery limit: cfg.limit %}
+      <li><img src="{% include url.html v=g.src %}" alt="{{ g.alt | escape }}" width="800" height="800" loading="lazy" decoding="async"></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- assign cfg = hp.media -%}
+{%- if cfg.enabled != false %}
+  {%- assign vids = site.data.videos -%}
+  {%- assign posts_n = site.posts.size -%}
+  {%- if vids.size > 0 or posts_n > 0 %}
+<section class="section" id="media" aria-labelledby="media-title">
+  <div class="container">
+    <h2 id="media-title" class="section__title">{{ cfg.title }}</h2>
+    <div class="grid grid--cards">
+      {%- for v in vids limit: cfg.video_limit %}
+        {% include video-card.html video=v %}
+      {%- endfor %}
+      {%- for po in site.posts limit: cfg.post_limit %}
+        {% include post-card.html post=po %}
+      {%- endfor %}
+    </div>
+    <p class="section__more"><a class="btn btn--ghost" href="{{ '/videos/' | relative_url }}">{{ cfg.button_text | default: "ویدئوها و مطالب بیشتر" }}</a></p>
+  </div>
+</section>
+  {%- endif -%}
+{%- endif %}
+
+{%- assign cfg = hp.benefits -%}
+{%- if cfg.enabled != false and cfg.items.size > 0 %}
+<section class="section section--tight" aria-label="مزایا">
+  <div class="container">
+    <ul class="benefits">
+      {%- for b in cfg.items %}
+      <li class="benefit acc-{{ b.accent | default: 'green' }}">{{ b.title }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{% include contact-cta.html %}

@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{%- assign pimg = page.image | append: "" | strip -%}
+<article class="container container--narrow post">
+  <nav class="breadcrumb" aria-label="مسیر صفحه">
+    <a href="{{ '/' | relative_url }}">خانه</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ '/videos/' | relative_url }}">ویدئوها و مطالب</a>
+  </nav>
+  <h1 class="post__title">{{ page.title }}</h1>
+  {%- if page.display_date %}<p class="post__meta">{{ page.display_date }}</p>{% endif %}
+  {%- if pimg != "" %}
+  <img class="post__cover" src="{% include url.html v=pimg %}" alt="{{ page.title | escape }}" width="800" height="800" decoding="async">
+  {%- endif %}
+  <div class="prose">
+    {{ content }}
+  </div>
+  <p><a class="btn btn--ghost" href="{{ '/videos/' | relative_url }}">بازگشت به ویدئوها و مطالب</a></p>
+</article>
+{% include contact-cta.html %}

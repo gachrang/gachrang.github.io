@@ -1,0 +1,43 @@
+{%- comment -%}
+  کارت ویدئو (youtube / mp4 / external). استفاده: {% include video-card.html video=v %}
+  ویدئوهای بدون id/src/url نمایش داده نمی‌شوند.
+{%- endcomment -%}
+{%- assign v = include.video -%}
+{%- assign vtype = v.type | default: "external" -%}
+{%- assign vid = v.id | append: "" | strip -%}
+{%- assign vsrc = v.src | append: "" | strip -%}
+{%- assign vurl = v.url | append: "" | strip -%}
+{%- assign vthumb = v.thumbnail | append: "" | strip -%}
+{%- assign ok = false -%}
+{%- if vtype == "youtube" and vid != "" -%}{%- assign ok = true -%}{%- endif -%}
+{%- if vtype == "mp4" and vsrc != "" -%}{%- assign ok = true -%}{%- endif -%}
+{%- if vtype == "external" and vurl != "" -%}{%- assign ok = true -%}{%- endif -%}
+{%- if ok %}
+<article class="card video-card">
+  <div class="card__media video-media">
+    {%- if vtype == "youtube" %}
+      {%- if vthumb == "" -%}
+        {%- capture vthumb %}https://i.ytimg.com/vi/{{ vid }}/hqdefault.jpg{% endcapture -%}
+      {%- endif %}
+    <button class="video-play" type="button" data-yt="{{ vid }}" data-title="{{ v.title | escape }}" aria-label="پخش ویدئو: {{ v.title | escape }}">
+      <img src="{% include url.html v=vthumb %}" alt="" width="800" height="800" loading="lazy" decoding="async">
+      <span class="play-icon" aria-hidden="true"></span>
+    </button>
+    {%- elsif vtype == "mp4" %}
+    <video controls playsinline preload="none"{% if vthumb != "" %} poster="{% include url.html v=vthumb %}"{% endif %} aria-label="{{ v.title | escape }}">
+      <source src="{% include url.html v=vsrc %}" type="video/mp4">
+    </video>
+    {%- else %}
+    <a class="video-play" href="{{ vurl }}" target="_blank" rel="noopener" aria-label="مشاهده ویدئو: {{ v.title | escape }}">
+      {%- if vthumb != "" %}
+      <img src="{% include url.html v=vthumb %}" alt="" width="800" height="800" loading="lazy" decoding="async">
+      {%- endif %}
+      <span class="play-icon" aria-hidden="true"></span>
+    </a>
+    {%- endif %}
+  </div>
+  <div class="card__body">
+    <h3 class="card__title">{{ v.title }}</h3>
+  </div>
+</article>
+{%- endif -%}

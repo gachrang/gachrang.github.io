@@ -1,0 +1,32 @@
+{%- assign cfg = site.data.homepage.contact_cta -%}
+{%- if cfg.enabled != false -%}
+{%- assign sd = site.data.site -%}
+{%- assign c_url = sd.contact_url | append: "" | strip -%}
+{%- if c_url == "" -%}{%- assign c_url = "/contact/" -%}{%- endif -%}
+{%- assign wa = sd.whatsapp | append: "" | strip -%}
+{%- assign phone = sd.phone | append: "" | strip -%}
+{%- assign phone_link = sd.phone_link | append: "" | strip -%}
+{%- assign shop = sd.shop_url | append: "" | strip -%}
+<section class="section section--tight" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta">
+      <h2 id="cta-title">{{ cfg.title }}</h2>
+      {%- if cfg.text %}<p>{{ cfg.text }}</p>{% endif %}
+      <div class="cta__actions">
+        <a class="btn btn--primary" href="{% include url.html v=c_url %}"{% if c_url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ cfg.button_text | default: "تماس با ما" }}</a>
+        {%- if wa != "" %}
+        <a class="btn btn--green" href="{{ wa }}" target="_blank" rel="noopener">{{ cfg.whatsapp_text | default: "واتس‌اپ" }}</a>
+        {%- endif %}
+        {%- if shop != "" %}
+        <a class="btn btn--ghost" href="{{ shop }}" target="_blank" rel="noopener">{{ sd.shop_label | default: "خرید پکیج" }}</a>
+        {%- endif %}
+      </div>
+      {%- if phone != "" %}
+      <p class="cta__phone">
+        {%- if phone_link != "" %}<a href="tel:{{ phone_link }}" dir="ltr">{{ phone }}</a>{% else %}<span dir="ltr">{{ phone }}</span>{% endif -%}
+      </p>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endif -%}

@@ -1,0 +1,34 @@
+---
+layout: default
+title: "ویدئوها و مطالب"
+description: "ببین، یاد بگیر، رنگ کن؛ آموزش‌ها، ایده‌ها و ویدئوهای گچرنگ."
+permalink: /videos/
+---
+<section class="section page-head">
+  <div class="container">
+    <h1 class="page-title">{{ site.data.homepage.media.title | default: "ببین، یاد بگیر، رنگ کن" }}</h1>
+
+    {%- if site.data.videos.size > 0 %}
+    <h2 class="section__title section__title--sub">ویدئوها</h2>
+    <div class="grid grid--cards">
+      {%- for v in site.data.videos %}
+        {% include video-card.html video=v %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+
+    {%- if site.posts.size > 0 %}
+    <h2 class="section__title section__title--sub">مطالب</h2>
+    <div class="grid grid--cards">
+      {%- for po in site.posts %}
+        {% include post-card.html post=po %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+
+    {%- if site.data.videos.size == 0 and site.posts.size == 0 %}
+    <p class="empty">به‌زودی ویدئو و مطلب تازه اضافه می‌شود.</p>
+    {%- endif %}
+  </div>
+</section>
+{% include contact-cta.html %}
