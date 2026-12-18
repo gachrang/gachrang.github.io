@@ -8,7 +8,7 @@ hero:
   enabled: true
   title: "هر مجسمه، یک دنیای تازه برای رنگ‌آمیزی"
   text: "مجسمه را انتخاب کن، رنگ بزن و اثر خودت را بساز."
-  image: "/assets/images/hero.svg"     # تصویر نمونه؛ تصویر مربعی (۱:۱) جایگزین کنید
+  image: "/assets/images/hero.jpg"     # تصویر نمونه؛ تصویر مربعی (۱:۱) جایگزین کنید
   image_alt: "مجسمه‌های گچی گچرنگ"
   button_text: "دیدن محصولات"
   button_url: "/products/"
