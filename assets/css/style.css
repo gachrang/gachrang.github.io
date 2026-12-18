@@ -108,7 +108,7 @@ button { font: inherit; color: inherit; }
   border-bottom: 1px solid var(--line);
 }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; }
-.brand img { height: 85px;padding:10px ; width: auto; max-width: 190px; object-fit: contain; }
+.brand img { height: 100px; width: auto; max-width: 190px; object-fit: contain; }
 
 .site-nav ul { display: flex; gap: 4px; }
 .site-nav a {
@@ -234,7 +234,7 @@ button { font: inherit; color: inherit; }
 /* ---------- فوتر ---------- */
 .site-footer { border-top: 1px solid var(--line); padding-block: 40px 28px; margin-top: 24px; }
 .site-footer__grid { display: grid; gap: 28px; }
-.site-footer__brand img { height: 150px;padding: 10px;; width: auto; margin-bottom: 10px; }
+.site-footer__brand img { height: 160px;padding: 1px;; width: auto; margin-bottom: 10px; }
 .site-footer__brand p { color: var(--muted); font-size: .92rem; max-width: 26em; }
 .site-footer__links, .site-footer__social { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .site-footer__links a, .site-footer__social a { color: #3b3b3b; font-size: .93rem; }
