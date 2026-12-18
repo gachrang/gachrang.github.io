@@ -22,7 +22,7 @@ whatsapp: "https://wa.me/989904466939"         # لینک کامل واتس‌ا
 email: ""
 address: "شیراز - والفجر 29 - پلاک 13  - واحد 1 "          # مثال: "تهران، خیابان انقلاب، پلاک ۱۲۳"
 # لینک صفحه‌ی تماس/سفارش خارجی (برای دکمه‌ی «تماس با ما»). خالی = صفحه‌ی داخلی /contact/
-contact_url: "instagram.com/gachrang"  # مثال: "https://t.me/username" یا "/contact/"
+contact_url: "https://instagram.com/gachrang"  # مثال: "https://t.me/username" یا "/contact/"
 
 # ---------- سایر ----------
 # لینک صفحه‌ی خرید پکیج‌ها در پلتفرم دیگر (اختیاری، در فوتر/تماس نمایش داده می‌شود)
